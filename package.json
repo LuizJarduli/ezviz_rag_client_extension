@@ -1,0 +1,58 @@
+{
+    "name": "ezvizinho",
+    "displayName": "Ezvizinho - EZVIZ Error Assistant",
+    "description": "Chat interface for querying EZVIZ SDK error codes using RAG-powered natural language search",
+    "version": "0.1.0",
+    "publisher": "ezviz",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "keywords": [
+        "ezviz",
+        "sdk",
+        "error",
+        "troubleshooting",
+        "rag"
+    ],
+    "activationEvents": [],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "ezvizinho.openPanel",
+                "title": "Ezvizinho: Open Error Assistant"
+            }
+        ],
+        "configuration": {
+            "title": "Ezvizinho",
+            "properties": {
+                "ezvizinho.apiEndpoint": {
+                    "type": "string",
+                    "default": "http://localhost:3001",
+                    "description": "Base URL of the EZVIZ RAG Agent API"
+                },
+                "ezvizinho.apiKey": {
+                    "type": "string",
+                    "default": "",
+                    "description": "API key for authenticating with the RAG Agent"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "lint": "eslint src --ext ts",
+        "package": "vsce package"
+    },
+    "devDependencies": {
+        "@types/node": "^20.10.0",
+        "@types/vscode": "^1.85.0",
+        "@vscode/vsce": "^2.22.0",
+        "typescript": "^5.3.0"
+    }
+}
